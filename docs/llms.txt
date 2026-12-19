@@ -1,0 +1,44 @@
+# Team Fortress File Tracker
+
+> Team Fortress 2 game files, parsed to JSON.
+
+- Docs: https://bymykel.github.io/team-fortress-file-tracker/
+- Source: https://github.com/ByMykel/team-fortress-file-tracker
+
+## items_game.json
+
+The data of every item in the game. It's around 11 MB. Everything is inside the `items_game` key.
+
+https://raw.githubusercontent.com/ByMykel/team-fortress-file-tracker/main/static/items_game.json
+
+## English
+
+The texts of the game. Only English for now. It's around 2 MB. The texts are in `lang.Tokens`.
+
+https://raw.githubusercontent.com/ByMykel/team-fortress-file-tracker/main/static/tf_english.json
+
+## War paint names
+
+War paint names are in a separate file, also in `lang.Tokens`, with keys like `9_417_field { field_number: 2 }` for the war paint with id 417.
+
+https://raw.githubusercontent.com/ByMykel/team-fortress-file-tracker/main/static/tf_proto_obj_defs_english.json
+
+## Icons
+
+The game icon of each item, by its `image_inventory`.
+
+https://raw.githubusercontent.com/ByMykel/team-fortress-file-tracker/main/static/images_static.json
+
+## Market images
+
+The images of the Steam Market, by market name. Items without an icon of their own, like war paints, painted weapons and wears, use these.
+
+https://raw.githubusercontent.com/ByMykel/team-fortress-file-tracker/main/static/images_economy.json
+
+## How it works
+
+1. The files are loose files in the `tf` folder of the game, not inside a VPK: `scripts/items/items_game.txt`, `resource/tf_english.txt` and `resource/tf_proto_obj_defs_english.txt`. A workflow downloads them from the content depot (441) when its manifest changes, checking twice a day (02:00 and 06:00 UTC).
+2. The text files are UTF-16, so they're converted to UTF-8 first.
+3. They're converted from Valve's KeyValues format to JSON with `@node-steam/vdf`. Numbers are converted too, so `"5"` is `5`. If a section is repeated, it's merged into one.
+4. The files are saved in `static`, with the depot's manifest id in `manifestId.txt`, and committed as "manifest <id>". Only English is saved. Other languages can be tracked by setting `LANGUAGES: english,spanish` in the workflow (game file names, or `all`).
+5. team-fortress-api (https://bymykel.github.io/team-fortress-api/llms.txt) builds the item data with these files.

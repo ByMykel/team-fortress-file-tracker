@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>Quick start · Team Fortress File Tracker</title>
+        <meta name="description" content="Team Fortress 2 game files, parsed to JSON." />
+        <link rel="icon" href="favicon.ico" sizes="48x48" />
+        <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://bymykel.github.io/team-fortress-file-tracker/" />
+        <meta property="og:title" content="Team Fortress File Tracker" />
+        <meta property="og:description" content="Team Fortress 2 game files, parsed to JSON." />
+        <meta name="twitter:card" content="summary" />
+
+        <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+
+    <body>
+        <a class="skip" href="#content">Skip to content</a>
+
+        <header class="topbar">
+            <button type="button" class="copy" id="nav-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+                <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+            </button>
+        </header>
+        <div class="scrim" id="scrim"></div>
+
+        <div class="layout">
+            <aside class="sidebar" id="sidebar">
+
+                <nav aria-label="Documentation">
+                    <div class="nav-group">
+                        <p class="nav-title">Overview</p>
+                        <ul>
+                            <li><a class="nav-link" href="index.html" aria-current="page"><span>Quick start</span></a></li>
+                            <li><a class="nav-link" href="how-it-works.html"><span>How it works</span></a></li>
+                            <li><a class="nav-link" href="images.html"><span>Image status</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-group">
+                        <p class="nav-title">Other repos</p>
+                        <ul>
+                            <li><a class="nav-link" href="https://bymykel.github.io/team-fortress-api/" target="_blank" rel="noopener"><span>Team Fortress API</span></a></li>
+                        </ul>
+                    </div>
+                    <hr class="nav-sep" />
+                    <ul class="nav-extra">
+                        <li><a class="nav-link" href="https://github.com/ByMykel/team-fortress-file-tracker" target="_blank" rel="noopener"><span class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.67 0 8.2c0 3.63 2.29 6.7 5.47 7.78.4.07.55-.17.55-.39 0-.19-.01-.84-.01-1.53-2.01.38-2.53-.5-2.69-.96-.09-.24-.48-.96-.82-1.16-.28-.15-.68-.53-.01-.54.63-.01 1.08.59 1.23.84.72 1.24 1.87.89 2.33.68.07-.53.28-.89.51-1.1-1.78-.2-3.64-.91-3.64-4.05 0-.89.31-1.63.82-2.2-.08-.21-.36-1.05.08-2.17 0 0 .67-.22 2.2.84.64-.18 1.32-.28 2-.28.68 0 1.36.09 2 .28 1.53-1.07 2.2-.84 2.2-.84.44 1.13.16 1.97.08 2.17.51.57.82 1.3.82 2.2 0 3.15-1.87 3.84-3.65 4.05.29.26.54.75.54 1.52 0 1.1-.01 1.98-.01 2.26 0 .22.15.47.55.39C13.71 14.9 16 11.82 16 8.2 16 3.67 12.42 0 8 0"/></svg>GitHub</span></a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <main id="content">
+                <h1>Quick start</h1>
+                <p class="subtitle">Team Fortress 2 game files, parsed to JSON.</p>
+                <h2 id="items-game">items_game.json</h2>
+                <p>The data of every item in the game. It's around 11 MB.</p>
+                <div class="code-block"><div class="code-head"><span class="code-label">URL</span><button type="button" class="copy" aria-label="Copy code"></button></div><pre><code>https://raw.githubusercontent.com/ByMykel/team-fortress-file-tracker/main/static/items_game.json</code></pre></div>
+
+                <h2 id="english">English</h2>
+                <p>The texts of the game. Only English for now. It's around 2 MB.</p>
+                <div class="code-block"><div class="code-head"><span class="code-label">URL</span><button type="button" class="copy" aria-label="Copy code"></button></div><pre><code>https://raw.githubusercontent.com/ByMykel/team-fortress-file-tracker/main/static/tf_english.json</code></pre></div>
+
+                <h2 id="war-paints">War paint names</h2>
+                <p>War paint names aren't in <code>tf_english.json</code>. They're in a separate file, with keys like <code>9_417_field { field_number: 2 }</code> for the war paint with id 417.</p>
+                <div class="code-block"><div class="code-head"><span class="code-label">URL</span><button type="button" class="copy" aria-label="Copy code"></button></div><pre><code>https://raw.githubusercontent.com/ByMykel/team-fortress-file-tracker/main/static/tf_proto_obj_defs_english.json</code></pre></div>
+
+                <h2 id="images">Icons</h2>
+                <p>The game icon of each item, by its <code>image_inventory</code>.</p>
+                <div class="code-block"><div class="code-head"><span class="code-label">URL</span><button type="button" class="copy" aria-label="Copy code"></button></div><pre><code>https://raw.githubusercontent.com/ByMykel/team-fortress-file-tracker/main/static/images_static.json</code></pre></div>
+                <div class="code-block"><div class="code-head"><span class="code-label">images_static.json</span><button type="button" class="copy" aria-label="Copy code"></button></div><pre><code>{
+    <span class="t-key">"backpack/player/items/crafting/key"</span>: <span class="t-str">"https://steamcdn-a.akamaihd.net/apps/440/icons/key_large.354829243e53d73a5a75323c88fc5689ecb19359.png"</span>
+}</code></pre></div>
+
+                <h2 id="market">Market images</h2>
+                <p>The images of the Steam Market, by market name. Items without an icon of their own, like war paints, painted weapons and wears, use these.</p>
+                <div class="code-block"><div class="code-head"><span class="code-label">URL</span><button type="button" class="copy" aria-label="Copy code"></button></div><pre><code>https://raw.githubusercontent.com/ByMykel/team-fortress-file-tracker/main/static/images_economy.json</code></pre></div>
+                <div class="code-block"><div class="code-head"><span class="code-label">images_economy.json</span><button type="button" class="copy" aria-label="Copy code"></button></div><pre><code>{
+    <span class="t-key">"Team Serviced Rescue Ranger (Field-Tested)"</span>: <span class="t-str">"https://community.akamai.steamstatic.com/economy/image/fWFc82js0fmoRAP-qOIPu5THSWqfSmTELLqcUywGkijVjZULUrsm1j-9xgEMaQkUTxr2vTx8mMnvA-aHAfQ_ktk664MayTdinxVwPffhYWBYexDHDPkHC8ot8Qn-WmllsZ46BIa19etXLwvt4tTAMrcpZY0dF5XRW_LXMg-svkNqiKMMLJPYvmqxijrhuDLj"</span>
+}</code></pre></div>
+
+                <h2 id="llms">Working with LLMs</h2>
+                <p>Everything in these docs is also in <a href="llms.txt">llms.txt</a>, so you can give it to your agent.</p>
+                <p class="footer-note">Not affiliated with Valve. Source on <a href="https://github.com/ByMykel/team-fortress-file-tracker">GitHub</a>.</p>
+            </main>
+
+            <aside class="toc" aria-label="On this page">
+                <p class="toc-title">On this page</p>
+                <ul>
+                    <li><a href="#items-game">items_game.json</a></li>
+                    <li><a href="#english">English</a></li>
+                    <li><a href="#war-paints">War paint names</a></li>
+                    <li><a href="#images">Icons</a></li>
+                    <li><a href="#market">Market images</a></li>
+                    <li><a href="#llms">Working with LLMs</a></li>
+                </ul>
+            </aside>
+        </div>
+
+        <script src="docs.js"></script>
+    </body>
+</html>
