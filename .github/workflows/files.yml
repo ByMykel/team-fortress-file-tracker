@@ -2,11 +2,9 @@ name: Download TF2 Game Files
 
 on:
   schedule:
-    # TF2 updates come out between 19:00 and 03:00 UTC (Valve's afternoon in
-    # Pacific time) and only a couple of times a month. One run after their
-    # work day, and a later one for patches that come out late.
-    - cron: "0 2 * * *"
-    - cron: "0 6 * * *"
+    # Once a week, on Sunday morning.
+    # Enough for now, team-fortress-api is still in development
+    - cron: "0 4 * * 0"
 
   workflow_dispatch:
 

@@ -37,7 +37,7 @@ https://raw.githubusercontent.com/ByMykel/team-fortress-file-tracker/main/static
 
 ## How it works
 
-1. The files are loose files in the `tf` folder of the game, not inside a VPK: `scripts/items/items_game.txt`, `resource/tf_english.txt` and `resource/tf_proto_obj_defs_english.txt`. A workflow downloads them from the content depot (441) when its manifest changes, checking twice a day (02:00 and 06:00 UTC).
+1. The files are loose files in the `tf` folder of the game, not inside a VPK: `scripts/items/items_game.txt`, `resource/tf_english.txt` and `resource/tf_proto_obj_defs_english.txt`. A workflow downloads them from the content depot (441) when its manifest changes, checking once a week for now (Sunday morning), as team-fortress-api is still in development.
 2. The text files are UTF-16, so they're converted to UTF-8 first.
 3. They're converted from Valve's KeyValues format to JSON with `@node-steam/vdf`. Numbers are converted too, so `"5"` is `5`. If a section is repeated, it's merged into one.
 4. The files are saved in `static`, with the depot's manifest id in `manifestId.txt`, and committed as "manifest <id>". Only English is saved. Other languages can be tracked by setting `LANGUAGES: english,spanish` in the workflow (game file names, or `all`).
