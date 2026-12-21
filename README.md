@@ -1,29 +1,47 @@
+<div align="center">
+
 # Team Fortress 2 File Tracker
 
-The TF2 item schema, English text and item images as JSON.
+Team Fortress 2 game files and item images, as JSON.
+
+[Docs](https://bymykel.github.io/team-fortress-file-tracker/) · [Image status](https://bymykel.github.io/team-fortress-file-tracker/images.html) · [Report an issue](https://github.com/ByMykel/team-fortress-file-tracker/issues)
+
+<img src="https://steamcdn-a.akamaihd.net/apps/440/icons/soldier_officer_large.1ea830725bac691645665cc036f60f910c8a0233.png" width="120" alt=""> <img src="https://steamcdn-a.akamaihd.net/apps/440/icons/c_directhit_large.31d7e610cd6d9b13c0df674b4f344b1133032374.png" width="120" alt=""> <img src="https://steamcdn-a.akamaihd.net/apps/440/icons/key_large.354829243e53d73a5a75323c88fc5689ecb19359.png" width="120" alt=""> <img src="https://steamcdn-a.akamaihd.net/apps/440/icons/w_minigun_large.8d94ccc2c7ea7d375d0398171e573871fc8d2563.png" width="120" alt=""> <img src="https://steamcdn-a.akamaihd.net/apps/440/icons/treasure_hat_01_large.d9b4c785f110de969f675b21aa69f864231ab381.png" width="120" alt="">
+
+</div>
+
+## items_game.json
+
+The data of every item in the game. It's around 11 MB.
 
 ```
 https://raw.githubusercontent.com/ByMykel/team-fortress-file-tracker/main/static/items_game.json
+```
+
+## Texts
+
+Only English is saved for now. `tf_english.json` has the texts of the game, and `tf_proto_obj_defs_english.json` has the names of the war paints.
+
+```
 https://raw.githubusercontent.com/ByMykel/team-fortress-file-tracker/main/static/tf_english.json
+https://raw.githubusercontent.com/ByMykel/team-fortress-file-tracker/main/static/tf_proto_obj_defs_english.json
 ```
 
-| File | From |
-| --- | --- |
-| `items_game.json` | `tf/scripts/items/items_game.txt` |
-| `tf_english.json` | `tf/resource/tf_english.txt` |
-| `tf_proto_obj_defs_english.json` | `tf/resource/tf_proto_obj_defs_english.txt` (war paint names) |
-| `images_static.json` | Item icons by `image_inventory` |
-| `images_economy.json` | Steam Market images by market name |
+## Images
 
-Parsed with [@node-steam/vdf](https://github.com/node-steam/vdf), like counter-strike-file-tracker, so numbers become numbers.
+`images_static.json` has the game icon of each item, by its `image_inventory`. `images_economy.json` has the images of the Steam Market, by market name.
 
-A [workflow](.github/workflows/files.yml) checks Steam twice a day (02:00 and 06:00 UTC), as TF2 updates usually come out between 19:00 and 03:00 UTC. When the manifest of the content depot (441) changes, it downloads these files, saves the manifest id in `static/manifestId.txt` and commits them as `manifest <id>`, then starts the [team-fortress-api](https://github.com/ByMykel/team-fortress-api) update. It needs a Steam account in the `USERNAME` and `PASSWORD` secrets, and a `PAT_TOKEN` that can start workflows in team-fortress-api.
-
-Only English is exported, that's all team-fortress-api uses. To track other languages, set `LANGUAGES` in the workflow with the names the game uses (`tf_<language>.txt`), or `all`:
-
-```yaml
-env:
-  LANGUAGES: english,spanish,russian
+```
+https://raw.githubusercontent.com/ByMykel/team-fortress-file-tracker/main/static/images_static.json
+https://raw.githubusercontent.com/ByMykel/team-fortress-file-tracker/main/static/images_economy.json
 ```
 
-team-fortress-api can then build them with `--languages`.
+## How it works
+
+A workflow checks once a week if there is a new version of the game. That's enough for now, as [team-fortress-api](https://github.com/ByMykel/team-fortress-api) is still in development. When there is one, it downloads the files from Steam with [`steam-user`](https://github.com/DoctorMcKay/node-steam-user), converts them from Valve's [KeyValues](https://developer.valvesoftware.com/wiki/KeyValues) format to JSON with [`@node-steam/vdf`](https://www.npmjs.com/package/@node-steam/vdf) and starts the update of team-fortress-api.
+
+[How it works](https://bymykel.github.io/team-fortress-file-tracker/how-it-works.html) explains the whole process, and how to save other languages.
+
+## License
+
+[MIT](LICENSE). Not affiliated with Valve. Team Fortress 2 and its files belong to Valve Corporation.
