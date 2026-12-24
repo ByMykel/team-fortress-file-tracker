@@ -1,7 +1,5 @@
 node_modules/
-temp/
 docs/dist/
 
-# Image updates, run by hand for now
 .github/workflows/images.yml
 scripts/

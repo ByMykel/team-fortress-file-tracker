@@ -5,7 +5,7 @@ description: Team Fortress 2 game files, parsed to JSON.
 
 ## items_game.json {#items-game}
 
-The data of every item in the game. It's around 11 MB.
+The data of every item in the game. It's around 7 MB.
 
 ```txt URL
 https://raw.githubusercontent.com/ByMykel/team-fortress-file-tracker/main/static/items_game.json
@@ -21,7 +21,10 @@ https://raw.githubusercontent.com/ByMykel/team-fortress-file-tracker/main/static
 
 ## War paint names {#war-paints}
 
-War paint names aren't in `tf_english.json`. They're in a separate file, with keys like `9_417_field { field_number: 2 }` for the war paint with id 417.
+The names of the war paints, with keys like `9_417_field { field_number: 2 }` for the war paint with id 417.
+
+> [!NOTE]
+> They aren't in `tf_english.json`, only in this file.
 
 ```txt URL
 https://raw.githubusercontent.com/ByMykel/team-fortress-file-tracker/main/static/tf_proto_obj_defs_english.json

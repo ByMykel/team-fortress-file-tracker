@@ -2,12 +2,12 @@
 
 > Team Fortress 2 game files, parsed to JSON.
 
-- Docs: https://bymykel.github.io/team-fortress-file-tracker/
+- Docs: https://bymykel.com/team-fortress-file-tracker/
 - Source: https://github.com/ByMykel/team-fortress-file-tracker
 
 ## items_game.json
 
-The data of every item in the game. It's around 11 MB. Everything is inside the `items_game` key.
+The data of every item in the game. It's around 7 MB. Everything is inside the `items_game` key.
 
 https://raw.githubusercontent.com/ByMykel/team-fortress-file-tracker/main/static/items_game.json
 
@@ -39,6 +39,6 @@ https://raw.githubusercontent.com/ByMykel/team-fortress-file-tracker/main/static
 
 1. The files are loose files in the `tf` folder of the game, not inside a VPK: `scripts/items/items_game.txt`, `resource/tf_english.txt` and `resource/tf_proto_obj_defs_english.txt`. A workflow downloads them from the content depot (441) when its manifest changes, checking once a week for now (Sunday morning), as team-fortress-api is still in development.
 2. The text files are UTF-16, so they're converted to UTF-8 first.
-3. They're converted from Valve's KeyValues format to JSON with `@node-steam/vdf`. Numbers are converted too, so `"5"` is `5`. If a section is repeated, it's merged into one.
-4. The files are saved in `static`, with the depot's manifest id in `manifestId.txt`, and committed as "manifest <id>". Only English is saved. Other languages can be tracked by setting `LANGUAGES: english,spanish` in the workflow (game file names, or `all`).
-5. team-fortress-api (https://bymykel.github.io/team-fortress-api/llms.txt) builds the item data with these files.
+3. They're converted from Valve's KeyValues format to JSON with `steam-game-files` (https://github.com/ByMykel/steam-game-files). Numbers are converted too, so `"5"` is `5`. If a section is repeated, it's merged into one.
+4. The files are saved in `static`, with the depot's manifest id in `manifestId.txt`, and committed as "manifest <id>". Only English is saved. Other languages can be tracked by adding their files to `index.ts`.
+5. team-fortress-api (https://bymykel.com/team-fortress-api/llms.txt) builds the item data with these files.

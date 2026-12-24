@@ -3,9 +3,16 @@ title: How it works
 description: How the files get from the game to this repo.
 ---
 
-## Game files {#game-files}
+## New versions {#new-versions}
 
-Unlike Counter-Strike 2, these files aren't inside a VPK archive. They're loose files in the `tf` folder of the game:
+A [workflow](https://github.com/ByMykel/team-fortress-file-tracker/blob/main/.github/workflows/update.yml) looks for a new version of the game. If the manifest id of the game's content depot (441) is the same as the one in [`manifestId.txt`](https://github.com/ByMykel/team-fortress-file-tracker/blob/main/static/manifestId.txt), it stops there. If it's new, only the files that changed are downloaded.
+
+> [!NOTE]
+> It runs once a week, on Sunday morning. That's enough for now, as team-fortress-api is still in development, but it can change later.
+
+## Downloading the files {#downloading}
+
+Unlike in Counter-Strike 2, these files aren't inside a VPK archive. They're loose files in the `tf` folder of the game, so [`steam-game-files`](https://github.com/ByMykel/steam-game-files) downloads only the ones that [`index.ts`](https://github.com/ByMykel/team-fortress-file-tracker/blob/main/index.ts) asks for:
 
 ```txt Game files
 scripts/items/items_game.txt
@@ -13,11 +20,9 @@ resource/tf_english.txt
 resource/tf_proto_obj_defs_english.txt
 ```
 
-A [workflow](https://github.com/ByMykel/team-fortress-file-tracker/blob/main/.github/workflows/files.yml) checks Steam once a week, on Sunday morning. That's enough for now, as team-fortress-api is still in development, but it can change later. When the manifest of the game's content depot (441) changes, the [script](https://github.com/ByMykel/team-fortress-file-tracker/blob/main/index.js) downloads only these files from it, saves the manifest id in `manifestId.txt` and commits them as `manifest <id>`.
-
 ## Parsing them {#parsing}
 
-They're in Valve's [KeyValues](https://developer.valvesoftware.com/wiki/KeyValues) format, and [`@node-steam/vdf`](https://www.npmjs.com/package/@node-steam/vdf) converts them to JSON. The text files are UTF-16, so they're converted to UTF-8 first.
+They're in Valve's [KeyValues](https://developer.valvesoftware.com/wiki/KeyValues) format, and `steam-game-files` converts them to JSON. The text files are UTF-16, so they're converted to UTF-8 first.
 
 ```txt items_game.txt
 "5021"
@@ -44,13 +49,17 @@ They're in Valve's [KeyValues](https://developer.valvesoftware.com/wiki/KeyValue
 
 Numbers are converted too, so `"5"` is `5`. If a section is repeated, it's merged into one.
 
+After that, the workflow saves the files in [`static`](https://github.com/ByMykel/team-fortress-file-tracker/tree/main/static) and commits them as `manifest <id>`.
+
 ## Other languages {#languages}
 
-The game has a text file per language, but only English is saved here, as it's the only one team-fortress-api uses. To track more, set `LANGUAGES` in the workflow with the names the game uses (`tf_<language>.txt`), or `all`:
+The game has a text file per language, but only English is saved here, as it's the only one team-fortress-api uses. To track more, add their files, which are called `tf_<language>.txt`:
 
-```yml files.yml
-env:
-  LANGUAGES: english,spanish,russian
+```js index.ts
+files: [
+    "resource/tf_english.txt",
+    "resource/tf_spanish.txt",
+],
 ```
 
 team-fortress-api can then build them with `--languages`.
