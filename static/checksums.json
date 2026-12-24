@@ -1,0 +1,11 @@
+{
+    "madeWith": {
+        "library": "0.1.0",
+        "indent": 0
+    },
+    "files": {
+        "scripts/items/items_game.txt": "9f4cfaedea9f7b331d3811f62a67a0ff6f57cc0e",
+        "resource/tf_english.txt": "1883badccd4a4abe1e2f10c1896590e3a2154b9a",
+        "resource/tf_proto_obj_defs_english.txt": "9d866d568ac6330729cbdca698dca7e481deb8bc"
+    }
+}
