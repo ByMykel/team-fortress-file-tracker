@@ -12,7 +12,7 @@ A [workflow](https://github.com/ByMykel/team-fortress-file-tracker/blob/main/.gi
 
 ## Downloading the files {#downloading}
 
-Unlike in Counter-Strike 2, these files aren't inside a VPK archive. They're loose files in the `tf` folder of the game, so [`steam-game-files`](https://github.com/ByMykel/steam-game-files) downloads only the ones that [`index.ts`](https://github.com/ByMykel/team-fortress-file-tracker/blob/main/index.ts) asks for:
+Unlike in Counter-Strike 2, these files aren't inside a VPK archive. They're loose files in the `tf` folder of the game, so [`steam-game-files`](https://github.com/ByMykel/steam-game-files) downloads only the ones that [`download-files.ts`](https://github.com/ByMykel/team-fortress-file-tracker/blob/main/download-files.ts) asks for:
 
 ```txt Game files
 scripts/items/items_game.txt
@@ -55,7 +55,7 @@ After that, the workflow saves the files in [`static`](https://github.com/ByMyke
 
 The game has a text file per language, but only English is saved here, as it's the only one team-fortress-api uses. To track more, add their files, which are called `tf_<language>.txt`:
 
-```js index.ts
+```js download-files.ts
 files: [
     "resource/tf_english.txt",
     "resource/tf_spanish.txt",
