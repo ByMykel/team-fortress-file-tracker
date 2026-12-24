@@ -4,7 +4,7 @@
 
 Team Fortress 2 game files and item images, as JSON.
 
-[Docs](https://bymykel.com/team-fortress-file-tracker/) · [Image status](https://bymykel.com/team-fortress-file-tracker/images.html) · [Report an issue](https://github.com/ByMykel/team-fortress-file-tracker/issues)
+[Docs](https://bymykel.com/team-fortress-file-tracker/)
 
 <img src="https://steamcdn-a.akamaihd.net/apps/440/icons/soldier_officer_large.1ea830725bac691645665cc036f60f910c8a0233.png" width="120" alt=""> <img src="https://steamcdn-a.akamaihd.net/apps/440/icons/c_directhit_large.31d7e610cd6d9b13c0df674b4f344b1133032374.png" width="120" alt=""> <img src="https://steamcdn-a.akamaihd.net/apps/440/icons/key_large.354829243e53d73a5a75323c88fc5689ecb19359.png" width="120" alt=""> <img src="https://steamcdn-a.akamaihd.net/apps/440/icons/w_minigun_large.8d94ccc2c7ea7d375d0398171e573871fc8d2563.png" width="120" alt=""> <img src="https://steamcdn-a.akamaihd.net/apps/440/icons/treasure_hat_01_large.d9b4c785f110de969f675b21aa69f864231ab381.png" width="120" alt="">
 

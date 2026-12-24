@@ -9,11 +9,8 @@ export default {
         "favicon.ico",
         "apple-touch-icon.png",
         "llms.txt",
-        "images-data.js",
-        "images.css",
-        "images.js",
     ],
-    nav: [{ title: "Overview", pages: ["index", "how-it-works", "images"] }],
+    nav: [{ title: "Overview", pages: ["index", "how-it-works"] }],
     sites: [
         { group: "Team Fortress", name: "API", url: "https://bymykel.com/team-fortress-api/" },
         { group: "Team Fortress", name: "File Tracker", url: "https://bymykel.com/team-fortress-file-tracker/" },
