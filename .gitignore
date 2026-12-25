@@ -1,5 +1,2 @@
 node_modules/
 docs/dist/
-
-.github/workflows/images.yml
-scripts/
