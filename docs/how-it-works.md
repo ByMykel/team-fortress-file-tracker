@@ -49,7 +49,7 @@ They're in Valve's [KeyValues](https://developer.valvesoftware.com/wiki/KeyValue
 
 Numbers are converted too, so `"5"` is `5`. If a section is repeated, it's merged into one.
 
-After that, the workflow saves the files in [`static`](https://github.com/ByMykel/team-fortress-file-tracker/tree/main/static) and commits them as `manifest <id>`.
+After that, the workflow saves the files in [`static`](https://github.com/ByMykel/team-fortress-file-tracker/tree/main/static) and commits them as `chore: update game files (manifest <id>)`.
 
 ## Other languages {#languages}
 
